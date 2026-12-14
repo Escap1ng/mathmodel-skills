@@ -12,11 +12,11 @@
 [![版本](https://img.shields.io/badge/版本-V4.0.0-2563eb?style=flat-square)](#更新日志)
 [![拆分自](https://img.shields.io/badge/拆分自-math--modeling--skill%20V3.4.1-7c3aed?style=flat-square)](https://github.com/Escap1ng/math-modeling-skill)
 [![技能](https://img.shields.io/badge/技能-1%20总入口%20%2B%209%20子技能-0891b2?style=flat-square)](#技能地图)
-[![License](https://img.shields.io/github/license/Escap1ng/math-modeling-skills?label=许可证&color=16a34a&style=flat-square)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/Escap1ng/math-modeling-skills?label=Stars&color=d97706?style=flat-square)](https://github.com/Escap1ng/math-modeling-skills/stargazers)
-[![Last Commit](https://img.shields.io/github/last-commit/Escap1ng/math-modeling-skills?label=最近提交&color=64748b?style=flat-square)](https://github.com/Escap1ng/math-modeling-skills/commits/main)
+[![License](https://img.shields.io/github/license/Escap1ng/math-modeling-toolkit?label=许可证&color=16a34a&style=flat-square)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/Escap1ng/math-modeling-toolkit?label=Stars&color=d97706?style=flat-square)](https://github.com/Escap1ng/math-modeling-toolkit/stargazers)
+[![Last Commit](https://img.shields.io/github/last-commit/Escap1ng/math-modeling-toolkit?label=最近提交&color=64748b?style=flat-square)](https://github.com/Escap1ng/math-modeling-toolkit/commits/main)
 
-**中文** | [English](https://github.com/Escap1ng/math-modeling-skills/blob/main/README.en.md)
+**中文** | [English](https://github.com/Escap1ng/math-modeling-toolkit/blob/main/README.en.md)
 
 [项目简介](#项目简介) · [项目关系](#项目关系) · [为什么拆分](#为什么拆分) · [技能地图](#技能地图) · [安装与使用](#安装与使用)<br>
 [工作流程](#工作流程) · [核心能力速览](#核心能力速览) · [环境依赖](#环境依赖) · [目录结构](#目录结构) · [更新日志](#更新日志) · [许可证与致谢](#许可证与致谢)
@@ -88,9 +88,9 @@
 ### 方式一：复制到 agent 技能目录（通用）
 
 ```bash
-git clone https://github.com/Escap1ng/math-modeling-skills.git
-cp -r math-modeling-skills/skills/* ~/.claude/skills/     # Claude Code
-cp -r math-modeling-skills/skills/* ~/.qoder-cn/skills/   # Qoder
+git clone https://github.com/Escap1ng/math-modeling-toolkit.git
+cp -r math-modeling-toolkit/skills/* ~/.claude/skills/     # Claude Code
+cp -r math-modeling-toolkit/skills/* ~/.qoder-cn/skills/   # Qoder
 ```
 
 其他 agent 的技能目录位置以其文档为准。各目录名与 `SKILL.md` 头部 `name` 一致；请**整体复制 10 个目录**（总入口依赖子技能完成路由）。更新时 `git pull` 后重新复制即可。
@@ -98,8 +98,8 @@ cp -r math-modeling-skills/skills/* ~/.qoder-cn/skills/   # Qoder
 ### 方式二：Claude Code 插件市场
 
 ```text
-/plugin marketplace add Escap1ng/math-modeling-skills
-/plugin install math-modeling-skills
+/plugin marketplace add Escap1ng/math-modeling-toolkit
+/plugin install math-modeling-toolkit
 ```
 
 ### 三步开始
@@ -226,7 +226,7 @@ pip install numpy pandas scipy matplotlib seaborn openpyxl xlrd python-docx pymu
 **仓库文件**
 
 ```text
-math-modeling-skills/
+math-modeling-toolkit/
 ├── skills/
 │   ├── math-modeling-helper/          # 总入口：判级 + 路由 + 硬约束速览
 │   │   └── SKILL.md

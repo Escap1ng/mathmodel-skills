@@ -12,11 +12,11 @@
 [![Version](https://img.shields.io/badge/version-V4.0.0-2563eb?style=flat-square)](#changelog)
 [![Split from](https://img.shields.io/badge/split%20from-math--modeling--skill%20V3.4.1-7c3aed?style=flat-square)](https://github.com/Escap1ng/math-modeling-skill)
 [![Skills](https://img.shields.io/badge/skills-1%20router%20%2B%209%20sub--skills-0891b2?style=flat-square)](#skill-map)
-[![License](https://img.shields.io/github/license/Escap1ng/math-modeling-skills?label=license&color=16a34a?style=flat-square)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/Escap1ng/math-modeling-skills?label=stars&color=d97706?style=flat-square)](https://github.com/Escap1ng/math-modeling-skills/stargazers)
-[![Last Commit](https://img.shields.io/github/last-commit/Escap1ng/math-modeling-skills?label=last%20commit&color=64748b?style=flat-square)](https://github.com/Escap1ng/math-modeling-skills/commits/main)
+[![License](https://img.shields.io/github/license/Escap1ng/math-modeling-toolkit?label=license&color=16a34a?style=flat-square)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/Escap1ng/math-modeling-toolkit?label=stars&color=d97706?style=flat-square)](https://github.com/Escap1ng/math-modeling-toolkit/stargazers)
+[![Last Commit](https://img.shields.io/github/last-commit/Escap1ng/math-modeling-toolkit?label=last%20commit&color=64748b?style=flat-square)](https://github.com/Escap1ng/math-modeling-toolkit/commits/main)
 
-[中文](https://github.com/Escap1ng/math-modeling-skills/blob/main/README.md) | **English**
+[中文](https://github.com/Escap1ng/math-modeling-toolkit/blob/main/README.md) | **English**
 
 [Overview](#overview) · [Lineage](#lineage) · [Why Split](#why-split) · [Skill Map](#skill-map) · [Install & Usage](#install--usage)<br>
 [Workflow](#workflow) · [Capabilities](#capabilities-at-a-glance) · [Requirements](#requirements) · [Repository Layout](#repository-layout) · [Changelog](#changelog) · [License & Credits](#license--credits)
@@ -88,9 +88,9 @@ The upstream `SKILL.md` is about 202 KB over 2,988 lines, and roughly a third of
 ### Option 1: Copy into your agent's skills directory (any Agent Skills host)
 
 ```bash
-git clone https://github.com/Escap1ng/math-modeling-skills.git
-cp -r math-modeling-skills/skills/* ~/.claude/skills/     # Claude Code
-cp -r math-modeling-skills/skills/* ~/.qoder-cn/skills/   # Qoder
+git clone https://github.com/Escap1ng/math-modeling-toolkit.git
+cp -r math-modeling-toolkit/skills/* ~/.claude/skills/     # Claude Code
+cp -r math-modeling-toolkit/skills/* ~/.qoder-cn/skills/   # Qoder
 ```
 
 Other agents: consult their docs for the skills directory. Folder names match the `name` field in each `SKILL.md`. Copy **all 10 folders** (the router dispatches to sub-skills). To update, `git pull` and copy again.
@@ -98,8 +98,8 @@ Other agents: consult their docs for the skills directory. Folder names match th
 ### Option 2: Claude Code plugin marketplace
 
 ```text
-/plugin marketplace add Escap1ng/math-modeling-skills
-/plugin install math-modeling-skills
+/plugin marketplace add Escap1ng/math-modeling-toolkit
+/plugin install math-modeling-toolkit
 ```
 
 ### Three steps to start
@@ -226,7 +226,7 @@ Install per problem as needed: `lightgbm`, `ortools`, `pymoo`, `prophet`, `PyWav
 **Repository files**
 
 ```text
-math-modeling-skills/
+math-modeling-toolkit/
 ├── skills/
 │   ├── math-modeling-helper/          # Router: tiering + routing + hard-constraint digest
 │   │   └── SKILL.md

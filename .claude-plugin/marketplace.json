@@ -1,5 +1,5 @@
 {
-  "name": "math-modeling-skills",
+  "name": "math-modeling-toolkit",
   "owner": {
     "name": "Escap1ng",
     "url": "https://github.com/Escap1ng"
@@ -10,7 +10,7 @@
   },
   "plugins": [
     {
-      "name": "math-modeling-skills",
+      "name": "math-modeling-toolkit",
       "source": "./",
       "description": "数学建模竞赛全流程 AI 技能包：先判级再按需加载子技能（工作流 / 算法 / 编码 / 写作 / 可视化 / LaTeX / 检索 / 自检 / 评分）。",
       "version": "4.0.0",

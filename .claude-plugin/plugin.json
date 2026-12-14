@@ -1,12 +1,12 @@
 {
-  "name": "math-modeling-skills",
+  "name": "math-modeling-toolkit",
   "description": "数学建模竞赛全流程 AI 技能包（CUMCM / MCM / ICM / MathorCup）：1 个总入口路由 + 9 个按需加载的子技能，覆盖八阶段建模流程、算法选型、代码实现、论文写作、出版级可视化、LaTeX 排版、联网检索、质量自检与百分制评分。",
   "version": "4.0.0",
   "author": {
     "name": "Escap1ng"
   },
-  "homepage": "https://github.com/Escap1ng/math-modeling-skills",
-  "repository": "https://github.com/Escap1ng/math-modeling-skills",
+  "homepage": "https://github.com/Escap1ng/math-modeling-toolkit",
+  "repository": "https://github.com/Escap1ng/math-modeling-toolkit",
   "license": "MIT",
   "keywords": [
     "math-modeling",
