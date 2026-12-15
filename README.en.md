@@ -7,9 +7,9 @@
 
 # AI Skill Pack for Mathematical Modeling Contests
 
-**Math Modeling Skills · V4.0.0** — one router, nine skills loaded on demand
+**Math Modeling Skills · V1.0.0** — one router, nine skills loaded on demand
 
-[![Version](https://img.shields.io/badge/version-V4.0.0-2563eb?style=flat-square)](#changelog)
+[![Version](https://img.shields.io/badge/version-V1.0.0-2563eb?style=flat-square)](#changelog)
 [![Split from](https://img.shields.io/badge/split%20from-math--modeling--skill%20V3.4.1-7c3aed?style=flat-square)](https://github.com/Escap1ng/math-modeling-skill)
 [![Skills](https://img.shields.io/badge/skills-1%20router%20%2B%209%20sub--skills-0891b2?style=flat-square)](#skill-map)
 [![License](https://img.shields.io/github/license/Escap1ng/mathmodel-skills?label=license&color=16a34a?style=flat-square)](LICENSE)
@@ -43,7 +43,7 @@ This repository is the **multi-skill split of [Escap1ng/math-modeling-skill](htt
 | Loading | Whole file loaded on every trigger | Tier first, then load only the needed skills and references |
 | Install | Copy one file | Copy 10 folders under `skills/`, or install as a plugin |
 | Content baseline | Upstream V3.4.1 | Same rules as upstream V3.4.1: structure and cross-references rewritten ("Chapter N" → skill name), zero rules removed |
-| Version | 3.4.1 | Starts at 4.0.0 (architecture version; content baseline above) |
+| Version | 3.4.1 | v1.0.0 (initial release of this repo; content baseline above) |
 | Fit | Hosts supporting only a single `SKILL.md`, or single-file workflows | Hosts supporting multi-skill packs, with lower per-call context cost |
 
 - Upstream stays "copy one file and go"; this project targets multi-skill hosts and token-sensitive usage. Install either one, not both.
@@ -57,31 +57,31 @@ This repository is the **multi-skill split of [Escap1ng/math-modeling-skill](htt
   <img src="assets/skills-map.en.png" alt="On-demand loading architecture">
 </picture>
 
-The upstream `SKILL.md` is about 202 KB over 2,988 lines, and roughly a third of it is large code blocks (`plot_style.py`, `plot_templates.py`, a LaTeX template, a Word post-processing script). Every trigger, even polishing a single abstract, loads the whole file into context. After the split, the router keeps only tiering, routing and a hard-constraint digest (11.0 KB); detailed rules live in sub-skills, and big code blocks move into each skill's `references/`, read only when actually needed.
+The upstream `SKILL.md` is about 202 KB over 2,988 lines, and roughly a third of it is large code blocks (`plot_style.py`, `plot_templates.py`, a LaTeX template, a Word post-processing script). Every trigger, even polishing a single abstract, loads the whole file into context. After the split, the router keeps only tiering, routing and a hard-constraint digest (10.9 KB); detailed rules live in sub-skills, and big code blocks move into each skill's `references/`, read only when actually needed.
 
 | Scenario | Skills loaded | Load | vs. upstream single file |
 | :--- | :--- | ---: | ---: |
-| Paper polishing | router + `mm-writing` + `mm-review` | 41.2 KB | 20.4% |
-| Algorithm consulting | router + `mm-algorithm` | 27.3 KB | 13.5% |
-| Single-question code | router + `mm-workflow` + `mm-algorithm` + `mm-coding` + `mm-visualization` | 86.6 KB | 42.9% |
-| Full modeling (stages 0–7) | all 10 `SKILL.md` files (`references/` on demand) | 145.8 KB | 72.2% |
+| Paper polishing | router + `mm-writing` + `mm-review` | 40.9 KB | 20.3% |
+| Algorithm consulting | router + `mm-algorithm` | 27.1 KB | 13.4% |
+| Single-question code | router + `mm-workflow` + `mm-algorithm` + `mm-coding` + `mm-visualization` | 86.2 KB | 42.7% |
+| Full modeling (stages 0–7) | all 10 `SKILL.md` files (`references/` on demand) | 144.8 KB | 71.7% |
 
-> **Basis** — UTF-8 bytes of each skill's `SKILL.md` ÷ 1024; the original single file is 206,858 bytes (202.0 KB); excludes the seven `references/` files (71.2 KB in total) that are read on demand. If a full run reads every reference file, the total is about the same as upstream (217.1 KB): the split does not shrink the specification, it stops light tasks from loading all of it.
+> **Basis** — UTF-8 bytes of each skill's `SKILL.md` ÷ 1024; the original single file is 206,858 bytes (202.0 KB); excludes the seven `references/` files (71.2 KB in total) that are read on demand. If a full run reads every reference file, the total is about the same as upstream (216.0 KB): the split does not shrink the specification, it stops light tasks from loading all of it.
 
 ## Skill Map
 
 | Skill | Role | Size | References (on demand) |
 | :--- | :--- | ---: | :--- |
-| `math-modeling-helper` | **Router**: A/B tiering, eight-stage overview, skill routing table, per-tier loading paths, hard-constraint digest | 11.0 KB | — |
-| `mm-workflow` | Stage 0–7 execution details (environment preflight → packaging & anonymity final check) | 16.5 KB | — |
-| `mm-algorithm` | Algorithm library (classic + frontier), 11 misuse red lines, selection and implementation cheat sheets | 16.3 KB | `references/last-question.md` |
-| `mm-coding` | Code standards: GA/SA notes, data readers, tuning/compute budget, TimesFM 3, reproducibility | 7.5 KB | — |
-| `mm-writing` | Paper writing: structure, title, abstract skeleton, modeling/solving/evaluation rules, formulas, de-AI language | 19.5 KB | — |
-| `mm-visualization` | Publication figures: figure contracts, redundancy audit, data gates, four-round QA, Nature three-role palette | 35.4 KB | `plot_style.py` · `plot_templates.py` · `chart-code-templates.md` · `flowchart.md` |
-| `mm-latex` | Typesetting: page setup, §5.0–§5.11 mandatory layout rules, Word adjustment notes | 11.8 KB | `paper-template.tex` · `word_postprocess.py` |
-| `mm-research` | Web research & references: five research types, GB/T 7714, field-by-field verification, ledgers | 8.9 KB | — |
-| `mm-review` | Quality checklist (fatal / major / moderate / minor) + common pitfalls | 10.7 KB | — |
-| `mm-scoring` | 100-point scoring: five dimensions, traceability gate, scoring template, optimization triggers | 8.3 KB | — |
+| `math-modeling-helper` | **Router**: A/B tiering, eight-stage overview, skill routing table, per-tier loading paths, hard-constraint digest | 10.9 KB | — |
+| `mm-workflow` | Stage 0–7 execution details (environment preflight → packaging & anonymity final check) | 16.4 KB | — |
+| `mm-algorithm` | Algorithm library (classic + frontier), 11 misuse red lines, selection and implementation cheat sheets | 16.2 KB | `references/last-question.md` |
+| `mm-coding` | Code standards: GA/SA notes, data readers, tuning/compute budget, TimesFM 3, reproducibility | 7.3 KB | — |
+| `mm-writing` | Paper writing: structure, title, abstract skeleton, modeling/solving/evaluation rules, formulas, de-AI language | 19.4 KB | — |
+| `mm-visualization` | Publication figures: figure contracts, redundancy audit, data gates, four-round QA, Nature three-role palette | 35.3 KB | `plot_style.py` · `plot_templates.py` · `chart-code-templates.md` · `flowchart.md` |
+| `mm-latex` | Typesetting: page setup, §5.0–§5.11 mandatory layout rules, Word adjustment notes | 11.6 KB | `paper-template.tex` · `word_postprocess.py` |
+| `mm-research` | Web research & references: five research types, GB/T 7714, field-by-field verification, ledgers | 8.8 KB | — |
+| `mm-review` | Quality checklist (fatal / major / moderate / minor) + common pitfalls | 10.6 KB | — |
+| `mm-scoring` | 100-point scoring: five dimensions, traceability gate, scoring template, optimization triggers | 8.2 KB | — |
 
 ## Install & Usage
 
@@ -274,7 +274,7 @@ ProblemX_short-name/
 ## Changelog
 
 <details open>
-<summary><b>V4.0.0</b> (current · split from math-modeling-skill V3.4.1)</summary>
+<summary><b>V1.0.0</b> (current · split from math-modeling-skill V3.4.1)</summary>
 
 **Architecture**
 
@@ -287,7 +287,13 @@ ProblemX_short-name/
 
 - New on-demand loading architecture figure and new Chinese/English banners (light + dark); reused upstream `workflow` / `gates` / `gallery` visuals
 - Added `.claude-plugin/` plugin and marketplace manifests for Claude Code plugin installation
-- README reports measured load sizes per scenario: polishing 20.4% / algorithm consulting 13.5% / single-question code 42.9% / full modeling 72.2% (excluding on-demand `references/`)
+- README reports measured load sizes per scenario: polishing 20.3% / algorithm consulting 13.4% / single-question code 42.7% / full modeling 71.7% (excluding on-demand `references/`)
+
+**Content polish**
+
+- Trigger descriptions cut from 1,867 to 1,095 characters (about 40% less always-resident catalog text) while keeping contest and task keywords
+- Router now documents on-demand `references/` reading and skill dispatch; cross-reference wording and CJK/Latin spacing unified
+- Re-measured scenario loads: polishing 40.9 KB / algorithm consulting 27.1 KB / single-question code 86.2 KB / full modeling 144.8 KB
 
 </details>
 

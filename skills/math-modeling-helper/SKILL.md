@@ -1,6 +1,6 @@
 ---
 name: math-modeling-helper
-description: "数学建模竞赛（CUMCM/MCM/ICM/MathorCup）全流程辅助总入口：先判级（A 完整建模 / B 单项服务），再按需加载子技能——mm-workflow 八阶段流程、mm-algorithm 算法选型、mm-coding 代码实现、mm-writing 论文写作、mm-visualization 可视化、mm-latex 排版、mm-research 联网检索、mm-review 质量自检、mm-scoring 百分制评分。Mathematical modeling contest skill pack router: tiering, phase routing and on-demand skill loading for problem analysis, algorithm selection, code implementation, paper writing and polishing. 用户提交赛题、提出建模需求、要算法/代码/论文/润色时触发。"
+description: "数学建模竞赛（CUMCM/MCM/ICM/MathorCup）全流程辅助总入口：先判级（A 完整建模 / B 单项服务），再按需加载对应子技能（工作流、算法、编码、写作、可视化、排版、检索、自检、评分）。提交赛题、要求分析建模、推荐算法、写代码或润色论文时触发。Mathematical modeling contest skill pack router."
 ---
 
 # 数学建模竞赛辅助技能 · 总入口
@@ -15,7 +15,8 @@ description: "数学建模竞赛（CUMCM/MCM/ICM/MathorCup）全流程辅助总�
 
 **引用约定**：
 
-- 阿拉伯数字「第N章」在本技能包中不再使用，章节以子技能名相称；中文数字「第N章」仍指**所产出论文**的章节（第一章至第七章，结构见 `mm-writing`）。二者不得混写。
+- 章节一律以子技能名相称；中文数字「第N章」仍指**所产出论文**的章节（第一章至第七章，结构见 `mm-writing`）。二者不得混写。
+- 子技能的 `references/` 文件只在任务用到时读取（如出图时读 `plot_style.py`），不要预读全部参考文件。
 - `§5.N` 指 `mm-latex`「排版强制规范」第 N 条。该节是全部排版规则的**唯一出处**，`mm-review` 自检清单与 `mm-scoring` 评分细则只列检查项与扣分分值，判据一律指回该节。
 
 ***
@@ -30,7 +31,7 @@ description: "数学建模竞赛（CUMCM/MCM/ICM/MathorCup）全流程辅助总�
 4. 用户提交论文草稿要求润色
 5. 用户要求先联网查证赛题背景再进行分析与建模
 
-**判级**：触发后先按下方「工作流分级」判定服务级别（A 完整建模 / B 单项服务），再进入对应阶段子集。
+**判级**：触发后先按下方「工作流分级」判定服务级别（A 完整建模 / B 单项服务），再进入对应阶段子集，并按「子技能路由表」加载所需子技能。
 
 **输出风格**：
 
@@ -124,3 +125,7 @@ description: "数学建模竞赛（CUMCM/MCM/ICM/MathorCup）全流程辅助总�
 | 联网不可用时不得凭记忆补全文献，如实标注“本次未联网查证” | `mm-workflow` 阶段零第 6 项、`mm-research` |
 | 样式零自由：脚本内禁 hex 与裸字号，禁 jet/rainbow/纯黑；渲染前过数据门禁，出图后过四轮质检 | `mm-visualization` |
 | PDF 与 Word 双格式交付；公式为 OMML 原生数学格式（pandoc 转换，禁文本模拟） | `mm-latex`、`mm-workflow` 阶段五 |
+
+***
+
+> 技能包 v1.0.0 · 拆分自 math-modeling-skill V3.4.1（MIT）· https://github.com/Escap1ng/mathmodel-skills

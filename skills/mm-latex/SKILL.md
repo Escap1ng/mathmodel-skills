@@ -1,6 +1,6 @@
 ---
 name: mm-latex
-description: "数学建模论文 LaTeX 排版规范：页面设置、§5.0–§5.11 排版强制规范、LaTeX 精简模板（references/paper-template.tex）、Word 后处理模块（pandoc 转 OMML + python-docx 版式微调，references/word_postprocess.py）、常见表格与溢出问题。排版、编译 PDF/Word、调整版式或自查格式规范时加载。"
+description: "数学建模论文 LaTeX 排版规范：页面设置、§5.0–§5.11 排版强制规范、LaTeX 精简模板、Word 后处理（references/）。排版、编译 PDF/Word 或自查格式规范时加载。"
 ---
 
 # 排版规范（LaTeX）
@@ -80,7 +80,7 @@ description: "数学建模论文 LaTeX 排版规范：页面设置、§5.0–§5
 
 **6. 数学符号与字体规范**：
 
-- **公式合理使用（与 mm-writing"公式使用规范"配套）**：核心公式（目标函数/关键约束/状态方程）必须 equation 独立居中编号；R²、MAE、RMSE、MAPE 等检测量公式仅首次定义一次，后续仅引用指标名+数值；禁止过度详细的分步推导公式堆砌
+- **公式合理使用（与 mm-writing "公式使用规范"配套）**：核心公式（目标函数/关键约束/状态方程）必须 equation 独立居中编号；R²、MAE、RMSE、MAPE 等检测量公式仅首次定义一次，后续仅引用指标名+数值；禁止过度详细的分步推导公式堆砌
 - **变量**：斜体（如 $x$, $y$, $\alpha$, $\beta$）
 - **矩阵/向量**：正体加粗（如 $\boldsymbol{A}$, $\boldsymbol{x}$）
 - **单位与缩写**：正体（如 kg, m/s, LP, GA）
@@ -177,5 +177,5 @@ description: "数学建模论文 LaTeX 排版规范：页面设置、§5.0–§5
 - **分页沿用 pandoc 结果**：后处理禁止 `add_paragraph`/`add_table`/`add_page_break` 新增任何内容，仅调整既有样式
 - **页眉必须留空、页码页脚居中、匿名要求**：判据见 §5.0，本节不重述适用范围与命令
 - **公式必须为 Word 原生数学格式（OMML）**：居中、可在 Word 公式编辑器中编辑；**禁止用普通文本或图片模拟公式**
-- **检测量公式全文只出现一次完整定义**，后续仅引用指标名+数值（指标清单与判据见 mm-writing"公式使用规范"）
-- **已知限制**：pandoc 对 ctex/xelatex 专用宏包解析有限，转换前需用 pandoc 支持的等价写法或轻量预处理（如临时替换 ctex 为 CJK 包），转换后必须核对并修正中文字体/字号与三线表，再执行 mm-review"PDF 与 Word 格式一致性检查"
+- **检测量公式全文只出现一次完整定义**，后续仅引用指标名+数值（指标清单与判据见 mm-writing "公式使用规范"）
+- **已知限制**：pandoc 对 ctex/xelatex 专用宏包解析有限，转换前需用 pandoc 支持的等价写法或轻量预处理（如临时替换 ctex 为 CJK 包），转换后必须核对并修正中文字体/字号与三线表，再执行 mm-review "PDF 与 Word 格式一致性检查"

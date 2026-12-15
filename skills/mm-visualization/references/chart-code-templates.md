@@ -137,4 +137,4 @@ ax1.legend(frameon=False, loc='upper center', bbox_to_anchor=(0.5, -0.20),
 save_fig(fig, '../figures/final/figN_converge_ga.png', vector=True)
 ```
 
-**Pareto 前沿**：`plot_templates.pareto_front(obj_all, obj_pareto, path)`（背景点云、白心前沿、L1 折中解星标与灰虚线投影均已内置）。折中方案的选取依据须在正文说明（见 mm-writing"结果验证"多目标口径）。
+**Pareto 前沿**：`plot_templates.pareto_front(obj_all, obj_pareto, path)`（背景点云、白心前沿、L1 折中解星标与灰虚线投影均已内置）。折中方案的选取依据须在正文说明（见 mm-writing "结果验证"多目标口径）。

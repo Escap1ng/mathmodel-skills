@@ -1,6 +1,6 @@
 ---
 name: mm-workflow
-description: "数学建模八阶段工作流执行细则（CUMCM/MCM/ICM/MathorCup）：阶段零环境预检、阶段一赛题分析与背景调研、阶段二工作目录创建、阶段三算法选择、阶段四代码实现、阶段五论文输出（PDF+Word）、阶段六评分与优化迭代、阶段七打包与匿名终检。执行完整建模流程、跑某个具体阶段或查阶段规范时加载（判级与子技能路由见 math-modeling-helper）。"
+description: "数学建模八阶段工作流执行细则（CUMCM/MCM/ICM/MathorCup）：阶段零环境预检 → 阶段一赛题分析 → 阶段二目录创建 → 阶段三算法选择 → 阶段四代码实现 → 阶段五论文输出 → 阶段六评分优化 → 阶段七打包与匿名终检。执行完整建模流程或某个具体阶段时加载。"
 ---
 
 # 八阶段工作流细则（A 级完整建模，强制执行）
@@ -26,7 +26,7 @@ description: "数学建模八阶段工作流执行细则（CUMCM/MCM/ICM/MathorC
 4. **Word 转换工具**：
    - 检查 `pandoc` 是否可用（LaTeX→Word 转换必需，公式自动转 OMML 原生数学格式）
    - 若缺失，提示安装 pandoc（`winget install pandoc` 或官网下载），并提醒其为系统级安装、非 pip 可装
-   - 可选：`graphviz`（复杂架构图，见 mm-visualization"流程图专项规范"）
+   - 可选：`graphviz`（复杂架构图，见 mm-visualization "流程图专项规范"）
 5. **算法专用库（阶段零不预装，延迟到阶段三补检）**：
    - `pulp`、`cvxpy`、`scikit-learn`、`xgboost`、`networkx`、`statsmodels`、`pymoo`、`prophet`、`PyWavelets`、`lightgbm`、`ortools`、`timesfm[torch]`（时序基础模型，Python≥3.10）、`shap`、`geopandas`、`folium`、`adjustText`、`optuna`、`catboost`、`lmfit`、`lifelines`、`filterpy`、`EMD-signal`、`simpy`、`mesa`、`esda`、`pykrige`、`jieba`、`gplearn`、`dowhy`、`econml`、`torch`、`deepxde`、`stable-baselines3`+`gymnasium`、`torch-geometric`、`pysr`（需 Julia）按题目需要才装，阶段零一律不预装
    - 阶段三选定算法后，对照「算法实现速查」表逐库检查可用性；缺失即装，安装失败则退化为该表给出的等价替代方法
@@ -36,8 +36,8 @@ description: "数学建模八阶段工作流执行细则（CUMCM/MCM/ICM/MathorC
    - **判定结果必须写进环境状态报告**，分三档：`可用` / `部分可用`（只能搜或只能取正文）/ `不可用`
    - **降级分支（不可用或部分不可用时强制执行）**：
      - 阶段一「背景调研」改为仅依据赛题文本与附件数据；论文"问题背景与重述"章**不得**再写"联网调研所得"，未经查证的事实性背景一律不写
-     - mm-research 引用查证：只著录用户提供的或赛题附件中已给出的文献；**禁止**凭模型自身知识补全任何文献字段（作者/刊名/卷期/页码/年份/DOI 一律不得推测）
-     - 参考文献凑不满 mm-research 数量建议时，如实说明"本次未联网查证，文献仅含用户提供项"，不得为凑数编造
+     - mm-research 的引用查证：只著录用户提供的或赛题附件中已给出的文献；**禁止**凭模型自身知识补全任何文献字段（作者/刊名/卷期/页码/年份/DOI 一律不得推测）
+     - 参考文献凑不满 mm-research 的引用数量建议时，如实说明"本次未联网查证，文献仅含用户提供项"，不得为凑数编造
      - 环境状态报告与最终交付说明中都必须显式标注"本次未联网查证"
 
 **输出**：环境状态报告（哪些可用、哪些已自动安装、哪些需用户手动处理、哪些留待阶段三补检、联网检索能力属于哪一档及本次可用的检索入口清单）
@@ -46,7 +46,7 @@ description: "数学建模八阶段工作流执行细则（CUMCM/MCM/ICM/MathorC
 
 **不输出给用户**，仅作为建模依据：
 
-1. **联网调研**（检索入口、带回什么与纪律见 mm-research"检索用途与触发时机"；能力判定与降级分支见阶段零第 6 项）：
+1. **联网调研**（检索入口、带回什么与纪律见 mm-research "检索用途与触发时机"；能力判定与降级分支见阶段零第 6 项）：
    - **题目背景**：赛题出处、实际应用场景、行业术语、数据含义、相关政策法规，作为建模依据与论文"问题背景与重述"章的材料来源
    - **全网已有思考**：同题或同类题的公开解析、往年思路与讨论，用于定位本题真正的难点与切入点；只看不动笔，检索式与结论记入检索记录
 2. **问题本质**：核心问题是什么？属于哪类问题（优化/预测/评价/分类/微分方程）？
@@ -62,7 +62,7 @@ description: "数学建模八阶段工作流执行细则（CUMCM/MCM/ICM/MathorC
     ├── requirements.txt  # 依赖版本清单（阶段四「可复现性」生成，随阶段七打包交付）
     ├── code/           # Python代码（按问题编号：q1_*.py, q2_*.py；含 plot_style.py 统一样式模块 + plot_templates.py 简单图型函数）
     ├── figures/
-    │   ├── final/      # 交付图（语义命名：fig{图号}_{题型}_{内容}.png/pdf；图号未定前一律以 figN_ 占位、插入论文时替换，分辨率按 mm-visualization 分级 DPI 策略，须被论文 .tex 引用）
+    │   ├── final/      # 交付图（语义命名：fig{图号}_{题型}_{内容}.png/pdf；图号未定前一律以 figN_ 占位、插入论文时替换，分辨率按 mm-visualization 的分级 DPI 策略，须被论文 .tex 引用）
     │   └── tmp/        # 调试图（与正式版同品质、同分辨率；交付/打包前整体删除）
     └── paper/          # 论文（paper.tex + paper.pdf + paper.docx）
 ```
@@ -71,8 +71,8 @@ description: "数学建模八阶段工作流执行细则（CUMCM/MCM/ICM/MathorC
 
 **A 级不输出给用户**，仅在内部完成并择优；B 级算法咨询时本阶段结论即交付物，须输出（见 math-modeling-helper「工作流分级」）：
 
-1. **候选算法生成**：针对每个小问，结合问题类型、数据规模、约束条件，从 mm-algorithm 算法库中筛选 2–3 种可行算法；问题特征 → 推荐算法的映射见「算法选择速查」。
-2. **联网补前沿**（见 mm-research"检索用途与触发时机"）：检索本题类型的近年新方法、交叉学科方法与综述，以及同方法或同应用域的高水平论文；把过得了下方「拟合性优先于高级性」判据的方法并入候选，检索式、命中与采纳理由记入检索记录。mm-algorithm 算法库是静态的，创新性主要靠这一步补。
+1. **候选算法生成**：针对每个小问，结合问题类型、数据规模、约束条件，从 mm-algorithm 的算法库中筛选 2–3 种可行算法；问题特征 → 推荐算法的映射见「算法选择速查」。
+2. **联网补前沿**（见 mm-research "检索用途与触发时机"）：检索本题类型的近年新方法、交叉学科方法与综述，以及同方法或同应用域的高水平论文；把过得了下方「拟合性优先于高级性」判据的方法并入候选，检索式、命中与采纳理由记入检索记录。mm-algorithm 的算法库是静态的，创新性主要靠这一步补。
 3. **内部比对**：从求解精度、计算复杂度、鲁棒性、可解释性、实现可行性五个维度，对候选算法进行量化或定性评估。
 4. **择优决策**：选择综合质量更优的算法作为本问的求解方案，直接进入阶段四的代码实现与论文写作。选定后按阶段零第 5 项对照「算法实现速查」补检该算法所需库。
 
@@ -95,7 +95,7 @@ description: "数学建模八阶段工作流执行细则（CUMCM/MCM/ICM/MathorC
 - 机器学习：scikit-learn, xgboost
 - 数据读取：PyMuPDF（PDF）、openpyxl（.xlsx/.xlsm）、xlrd（.xls）、pandas（CSV/TSV/TXT）
 
-**动手前先查现成实现**（见 mm-research"检索用途与触发时机"）：按「算法实现速查」确认目标算法有无成熟库可直接调用；库覆盖不到的部分再检索高 star GitHub 项目，把仓库名、star 数、许可证与复用判断记入检索记录。许可证缺失或不允许该用途的一律不复用；附录中改写自开源项目的代码须注明来源与许可证。
+**动手前先查现成实现**（见 mm-research "检索用途与触发时机"）：按「算法实现速查」确认目标算法有无成熟库可直接调用；库覆盖不到的部分再检索高 star GitHub 项目，把仓库名、star 数、许可证与复用判断记入检索记录。许可证缺失或不允许该用途的一律不复用；附录中改写自开源项目的代码须注明来源与许可证。
 
 **代码规范**：
 
@@ -106,7 +106,7 @@ description: "数学建模八阶段工作流执行细则（CUMCM/MCM/ICM/MathorC
 - **可复现性（强制）**：含随机性的脚本一律 `from plot_style import SEED`，使用 `np.random.default_rng(SEED)`（用 random 模块时另加 `random.seed(SEED)`）；种子只在 plot_style.py 定义一处，各脚本不得另写数值；种子值记入支撑材料 README.txt
 - **调参与算力预算**：超参搜索先定试验上限与早停规则，高成本方法先过小规模可行性验证（见「调参与算力预算」）
 - **依赖清单**：交付前按实际用到的库生成 `answer/requirements.txt`（锁定版本号），覆盖代码全部第三方 import，随阶段七打包交付
-- 可视化保存至 `figures/final/`，学术风格，分辨率按 mm-visualization 分级 DPI 策略，样式与配色遵循 mm-visualization 可视化规范，建议使用统一样式模块 `code/plot_style.py`（见 mm-visualization）；出图前先过 mm-visualization「选图论证与反冗余审计」立图表合同，渲染前过「渲染前数据门禁」，渲染后过四轮质检
+- 可视化保存至 `figures/final/`，学术风格，分辨率按 mm-visualization 的分级 DPI 策略，样式与配色遵循 mm-visualization 的可视化规范，建议使用统一样式模块 `code/plot_style.py`（见 mm-visualization）；出图前先过 mm-visualization「选图论证与反冗余审计」立图表合同，渲染前过「渲染前数据门禁」，渲染后过四轮质检
 
 ### 阶段五：论文输出
 
@@ -134,7 +134,7 @@ pandoc paper.tex -o paper.docx
 
 - LaTeX：xelatex 编译
 - Word：pandoc 从 LaTeX 转换生成 .docx（公式自动转为 OMML，见上方生成命令）
-- Word 版式微调：python-docx 补充页眉留空/页码/字体（公式勿用 python-docx 手工插入，模块见 mm-latex"Word 文档后处理模块"）
+- Word 版式微调：python-docx 补充页眉留空/页码/字体（公式勿用 python-docx 手工插入，模块见 mm-latex "Word 文档后处理模块"）
 
 **规范出处**：论文结构与摘要/正文写作要求见 mm-writing；LaTeX 页面设置、排版强制规范与模板见 mm-latex；联网检索用途、参考文献格式与查证见 mm-research。
 
@@ -173,7 +173,7 @@ pandoc paper.tex -o paper.docx
 
 **2. 交付完整性与可复现性**：
 
-- paper.pdf 与 paper.docx 均存在且可正常打开、内容一致（判据同 mm-review"输出文件完整性"）
+- paper.pdf 与 paper.docx 均存在且可正常打开、内容一致（判据同 mm-review "输出文件完整性"）
 - `answer/requirements.txt` 存在，覆盖代码实际 import 的全部第三方库并锁定版本号
 - figures/final/ 与 paper.tex 引用双向核对（下方自动核对代码）：无"已生成未被引用"的图，无"被引用但缺文件"的图
 - figures/tmp/ 已整体删除；answer/ 下无调试残留

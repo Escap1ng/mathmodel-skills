@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "数学建模竞赛全流程 AI 技能包：1 个总入口 + 9 个按需加载的子技能，拆分自 Escap1ng/math-modeling-skill。",
-    "version": "4.0.0"
+    "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "mathmodel-skills",
       "source": "./",
       "description": "数学建模竞赛全流程 AI 技能包：先判级再按需加载子技能（工作流 / 算法 / 编码 / 写作 / 可视化 / LaTeX / 检索 / 自检 / 评分）。",
-      "version": "4.0.0",
+      "version": "1.0.0",
       "author": {
         "name": "Escap1ng"
       },

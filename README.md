@@ -7,9 +7,9 @@
 
 # 数学建模竞赛全流程 AI 技能包
 
-**Math Modeling Skills · V4.0.0** — 一个总入口，九个技能按需加载
+**Math Modeling Skills · V1.0.0** — 一个总入口，九个技能按需加载
 
-[![版本](https://img.shields.io/badge/版本-V4.0.0-2563eb?style=flat-square)](#更新日志)
+[![版本](https://img.shields.io/badge/版本-V1.0.0-2563eb?style=flat-square)](#更新日志)
 [![拆分自](https://img.shields.io/badge/拆分自-math--modeling--skill%20V3.4.1-7c3aed?style=flat-square)](https://github.com/Escap1ng/math-modeling-skill)
 [![技能](https://img.shields.io/badge/技能-1%20总入口%20%2B%209%20子技能-0891b2?style=flat-square)](#技能地图)
 [![License](https://img.shields.io/github/license/Escap1ng/mathmodel-skills?label=许可证&color=16a34a&style=flat-square)](LICENSE)
@@ -43,7 +43,7 @@
 | 加载方式 | 触发即整份进入上下文 | 先判级，再按任务加载所需子技能与参考文件 |
 | 安装 | 复制单个文件即可 | 复制 `skills/` 下 10 个目录，或以插件方式安装 |
 | 内容基线 | 上游 V3.4.1 | 与上游 V3.4.1 正文一致：仅做结构拆分与交叉引用改写（“第N章” → 子技能名），规范条文零删减 |
-| 版本 | 3.4.1 | 4.0.0 起算（架构版本；内容基线见上） |
+| 版本 | 3.4.1 | v1.0.0（本仓库初始版本；内容基线见上） |
 | 适用 | 只支持单 `SKILL.md` 的宿主，或偏好单文件管理 | 支持多技能包、希望降低单次调用上下文开销 |
 
 - 上游保持“单文件复制即装”的定位，适合只需要一个文件的场景；本项目面向支持多技能、关注 token 开销的场景，两者择一安装即可，不必同时装入。
@@ -57,31 +57,31 @@
   <img src="assets/skills-map.png" alt="按需加载架构">
 </picture>
 
-原单文件 `SKILL.md` 约 202 KB、2,988 行，其中约 1/3 是 `plot_style.py`、`plot_templates.py`、LaTeX 模板、Word 后处理这类大块代码。任何一次触发（哪怕只是润色一段摘要）都会把整份文件载入上下文。拆分后，总入口只保留判级、路由与硬约束速览（11.0 KB），具体规范由子技能按需提供，大块代码放入对应技能的 `references/`，仅在真正用到时读取。
+原单文件 `SKILL.md` 约 202 KB、2,988 行，其中约 1/3 是 `plot_style.py`、`plot_templates.py`、LaTeX 模板、Word 后处理这类大块代码。任何一次触发（哪怕只是润色一段摘要）都会把整份文件载入上下文。拆分后，总入口只保留判级、路由与硬约束速览（10.9 KB），具体规范由子技能按需提供，大块代码放入对应技能的 `references/`，仅在真正用到时读取。
 
 | 使用场景 | 加载的技能 | 加载量 | 相对原单文件 |
 | :--- | :--- | ---: | ---: |
-| 论文润色 | 总入口 + `mm-writing` + `mm-review` | 41.2 KB | 20.4% |
-| 算法咨询 | 总入口 + `mm-algorithm` | 27.3 KB | 13.5% |
-| 指定小问代码 | 总入口 + `mm-workflow` + `mm-algorithm` + `mm-coding` + `mm-visualization` | 86.6 KB | 42.9% |
-| 完整建模（阶段零～七） | 全部 10 个 `SKILL.md`（`references/` 按需） | 145.8 KB | 72.2% |
+| 论文润色 | 总入口 + `mm-writing` + `mm-review` | 40.9 KB | 20.3% |
+| 算法咨询 | 总入口 + `mm-algorithm` | 27.1 KB | 13.4% |
+| 指定小问代码 | 总入口 + `mm-workflow` + `mm-algorithm` + `mm-coding` + `mm-visualization` | 86.2 KB | 42.7% |
+| 完整建模（阶段零～七） | 全部 10 个 `SKILL.md`（`references/` 按需） | 144.8 KB | 71.7% |
 
-> **口径** —— 各技能 `SKILL.md` 的 UTF-8 字节数 ÷ 1024；原单文件为 206,858 字节（202.0 KB）；不含按需读取的 `references/`（7 个文件共 71.2 KB）。完整建模全程若读遍全部参考文件，总字节量与上游单文件基本相当（217.1 KB）：拆分不减少规范总量，减少的是“轻任务被迫全量加载”。
+> **口径** —— 各技能 `SKILL.md` 的 UTF-8 字节数 ÷ 1024；原单文件为 206,858 字节（202.0 KB）；不含按需读取的 `references/`（7 个文件共 71.2 KB）。完整建模全程若读遍全部参考文件，总字节量与上游单文件基本相当（216.0 KB）：拆分不减少规范总量，减少的是“轻任务被迫全量加载”。
 
 ## 技能地图
 
 | 技能 | 定位 | 篇幅 | 参考文件（按需） |
 | :--- | :--- | ---: | :--- |
-| `math-modeling-helper` | **总入口**：判级（A/B）、八阶段总览、子技能路由表、按服务级别的加载路径、硬约束速览 | 11.0 KB | — |
-| `mm-workflow` | 八阶段执行细则：阶段零环境预检 → 阶段七打包与匿名终检 | 16.5 KB | — |
-| `mm-algorithm` | 算法库（高频 + 前沿）、11 条算法误用红线、算法选择速查、算法实现速查 | 16.3 KB | `references/last-question.md`（问题递进与最后一问方法论） |
-| `mm-coding` | 代码实现规范：GA/SA 要点、数据读取模块、调参与算力预算、TimesFM 3 接口、可复现性 | 7.5 KB | — |
-| `mm-writing` | 论文写作规范：结构、标题、摘要骨架、模型建立/求解/评价、公式规范、正文语言与去 AI 化 | 19.5 KB | — |
-| `mm-visualization` | 出版级可视化：选图论证、反冗余审计、数据门禁、四轮质检、Nature 三色职责配色、全局视觉统一 | 35.4 KB | `plot_style.py` · `plot_templates.py` · `chart-code-templates.md` · `flowchart.md` |
-| `mm-latex` | 排版规范（LaTeX）：页面设置、§5.0–§5.11 排版强制规范、Word 版式微调要点 | 11.8 KB | `paper-template.tex` · `word_postprocess.py` |
-| `mm-research` | 联网检索与参考文献规范：五类检索、GB/T 7714、逐字段查证、检索记录与查证台账 | 8.9 KB | — |
-| `mm-review` | 论文质量自检清单（致命 / 严重 / 中等 / 轻微）+ 常见错误速查 | 10.7 KB | — |
-| `mm-scoring` | 百分制评分：五维权重与细则、可回溯性前置校验、评分模板、优化触发规则 | 8.3 KB | — |
+| `math-modeling-helper` | **总入口**：判级（A/B）、八阶段总览、子技能路由表、按服务级别的加载路径、硬约束速览 | 10.9 KB | — |
+| `mm-workflow` | 八阶段执行细则：阶段零环境预检 → 阶段七打包与匿名终检 | 16.4 KB | — |
+| `mm-algorithm` | 算法库（高频 + 前沿）、11 条算法误用红线、算法选择速查、算法实现速查 | 16.2 KB | `references/last-question.md`（问题递进与最后一问方法论） |
+| `mm-coding` | 代码实现规范：GA/SA 要点、数据读取模块、调参与算力预算、TimesFM 3 接口、可复现性 | 7.3 KB | — |
+| `mm-writing` | 论文写作规范：结构、标题、摘要骨架、模型建立/求解/评价、公式规范、正文语言与去 AI 化 | 19.4 KB | — |
+| `mm-visualization` | 出版级可视化：选图论证、反冗余审计、数据门禁、四轮质检、Nature 三色职责配色、全局视觉统一 | 35.3 KB | `plot_style.py` · `plot_templates.py` · `chart-code-templates.md` · `flowchart.md` |
+| `mm-latex` | 排版规范（LaTeX）：页面设置、§5.0–§5.11 排版强制规范、Word 版式微调要点 | 11.6 KB | `paper-template.tex` · `word_postprocess.py` |
+| `mm-research` | 联网检索与参考文献规范：五类检索、GB/T 7714、逐字段查证、检索记录与查证台账 | 8.8 KB | — |
+| `mm-review` | 论文质量自检清单（致命 / 严重 / 中等 / 轻微）+ 常见错误速查 | 10.6 KB | — |
+| `mm-scoring` | 百分制评分：五维权重与细则、可回溯性前置校验、评分模板、优化触发规则 | 8.2 KB | — |
 
 ## 安装与使用
 
@@ -274,7 +274,7 @@ mathmodel-skills/
 ## 更新日志
 
 <details open>
-<summary><b>V4.0.0</b>（当前版本 · 拆分自 math-modeling-skill V3.4.1）</summary>
+<summary><b>V1.0.0</b>（当前版本 · 拆分自 math-modeling-skill V3.4.1）</summary>
 
 **架构**
 
@@ -287,7 +287,13 @@ mathmodel-skills/
 
 - 新增按需加载架构图与新版中英 banner（深浅双主题）；沿用上游 `workflow` / `gates` / `gallery` 配图
 - 新增 `.claude-plugin/` 插件与市场清单，支持 Claude Code 插件方式安装
-- README 实测各场景加载字节量：润色 20.4% / 算法咨询 13.5% / 单问代码 42.9% / 完整建模 72.2%（不含按需 `references/`）
+- README 实测各场景加载字节量：润色 20.3% / 算法咨询 13.4% / 单问代码 42.7% / 完整建模 71.7%（不含按需 `references/`）
+
+**内容优化**
+
+- 触发描述总长由 1,867 字符精简至 1,095 字符（目录常驻开销约降四成），保留赛事与任务触发词
+- 总入口补充 `references/` 按需读取约定与子技能调用指引；统一交叉引用措辞与中英文标点间距
+- 精简后各场景实测加载量：润色 40.9 KB / 算法咨询 27.1 KB / 单问代码 86.2 KB / 完整建模 144.8 KB
 
 </details>
 
